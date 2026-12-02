@@ -5,6 +5,7 @@ import new_assig_database as adb
 from session_ui import show_sessions
 from assignment_ui import show_assignments
 from study_hours_ui import show_study_hours
+from dashboard_ui import show_dashboard
 
 st.set_page_config(
     page_title="StudyBuddy",
@@ -44,8 +45,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
 ])
 
 with tab1:
-    st.header("Dashboard")
-    st.write("Coming soon!")
+    show_dashboard(con, user_id)
 
 with tab2:
     show_assignments(con, user_id)
