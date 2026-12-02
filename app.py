@@ -1,8 +1,11 @@
 import streamlit as st
 import database as db
 import session_database as sdb
-from session_ui import show_sessions
 import new_assig_database as adb
+from session_ui import show_sessions
+from assignment_ui import show_assignments
+from study_hours_ui import show_study_hours
+from dashboard_ui import show_dashboard
 
 st.set_page_config(
     page_title="StudyBuddy",
@@ -16,7 +19,6 @@ con = db.get_connection()
 db.create_user_table(con)
 sdb.create_session_table(con)
 sdb.create_participant_table(con)
-
 adb.create_assign_table(con)
 adb.create_log_table(con)
 
@@ -43,16 +45,13 @@ tab1, tab2, tab3, tab4 = st.tabs([
 ])
 
 with tab1:
-    st.header("Dashboard")
-    st.write("Coming soon!")
+    show_dashboard(con, user_id)
 
 with tab2:
-    st.header("Assignments")
-    st.write("Coming soon!")
+    show_assignments(con, user_id)
 
 with tab3:
-    st.header("Study Hours")
-    st.write("Coming soon!")
+    show_study_hours(con, user_id)
 
 with tab4:
     show_sessions(con, user_id)
