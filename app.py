@@ -4,6 +4,7 @@ import session_database as sdb
 import new_assig_database as adb
 from session_ui import show_sessions
 from assignment_ui import show_assignments
+from study_hours_ui import show_study_hours
 
 st.set_page_config(
     page_title="StudyBuddy",
@@ -50,8 +51,7 @@ with tab2:
     show_assignments(con, user_id)
 
 with tab3:
-    st.header("Study Hours")
-    st.write("Coming soon!")
+    show_study_hours(con, user_id)
 
 with tab4:
     show_sessions(con, user_id)
