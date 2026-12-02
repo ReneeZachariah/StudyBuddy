@@ -1,9 +1,8 @@
 import streamlit as st
 import database as db
 import session_database as sdb
+import new_assig_database as adb
 from session_ui import show_sessions
-import new_assig_database as adb
-import new_assig_database as adb
 from assignment_ui import show_assignments
 
 st.set_page_config(
@@ -18,7 +17,6 @@ con = db.get_connection()
 db.create_user_table(con)
 sdb.create_session_table(con)
 sdb.create_participant_table(con)
-
 adb.create_assign_table(con)
 adb.create_log_table(con)
 
