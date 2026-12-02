@@ -2,6 +2,7 @@ import streamlit as st
 import database as db
 import session_database as sdb
 from session_ui import show_sessions
+import new_assig_database as adb
 
 st.set_page_config(
     page_title="StudyBuddy",
@@ -15,6 +16,9 @@ con = db.get_connection()
 db.create_user_table(con)
 sdb.create_session_table(con)
 sdb.create_participant_table(con)
+
+adb.create_assign_table(con)
+adb.create_log_table(con)
 
 st.title("📚 StudyBuddy")
 
